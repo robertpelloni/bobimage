@@ -1,0 +1,15 @@
+[submodule "libs/libpng"]
+	path = libs/libpng
+	url = https://github.com/glennrp/libpng.git
+[submodule "libs/libjpeg-turbo"]
+	path = libs/libjpeg-turbo
+	url = https://github.com/libjpeg-turbo/libjpeg-turbo.git
+[submodule "libs/libwebp"]
+	path = libs/libwebp
+	url = https://github.com/webmproject/libwebp.git
+[submodule "libs/libtiff"]
+	path = libs/libtiff
+	url = https://gitlab.com/libtiff/libtiff.git
+[submodule "libs/openexr"]
+	path = libs/openexr
+	url = https://github.com/AcademySoftwareFoundation/openexr.git
