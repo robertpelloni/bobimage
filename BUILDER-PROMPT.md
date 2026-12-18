@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+CMake + Ninja across the board. Cross-category inputs: libpng needs zlib (from bobzip's line); OpenEXR needs Imath (its build fetches/pins it); libtiff optionally links the bobzip codecs.
+
+## Build order (against the pinned references)
+1. `libs/libpng` (against zlib). 2. `libs/libjpeg-turbo` (CMake; NASM for its SIMD paths). 3. `libs/libwebp`. 4. `libs/libtiff` (CMake). 5. `libs/openexr` last (CMake, with Imath). Rendering is bobgfx's job and processing pipelines are bobmedia's — this repo stops at formats.
+
+## Entry points
+Per library: `cmake -S . -B build -G Ninja && ninja -C build`.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each library's own test suite green (libpng's pngtest, libjpeg-turbo's cjpeg/djpeg round-trips, OpenEXR's suite). 3. Pixel-exact corpus: reference images in every format decoded by the built libraries and by a reference tool, pixels diffed — lossless formats must match exactly; any mismatch is a finding, not a rounding error.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
